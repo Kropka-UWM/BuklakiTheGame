@@ -14,15 +14,16 @@
 
 ## Uruchomienie
 
-Wymagania: Node.js >= 22.12 i Python >= 3.12. Lokalnie sprawdzono Node.js
-26.11.1 oraz Python 3.14.8. CI używa Node.js 24 i Pythona 3.14.
+Gra wymaga Node.js w wersji co najmniej 22.12. Backend używa Pythona 3.15.3.
+CI pobiera wersję Pythona z pliku `.python-version` i używa Node.js 24.
 
 ```sh
 npm ci
 npm run vendor:sync
-python3 -m venv .venv
+python3.15 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r buklakithebackend/requirements.txt
+python -m pip check
 python buklakithebackend/manage.py migrate
 python buklakithebackend/manage.py runserver 127.0.0.1:8000
 ```
